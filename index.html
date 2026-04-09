@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>islm shirt - CRB & MCA</title>
+    <!-- Include Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-crb" id="app-body">
+    <!-- Overlay for transition -->
+    <div class="bg-overlay" id="bg-overlay"></div>
+
+    <header class="glass-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="IMG/logio.jpeg" alt="islm shirt logo" id="nav-logo">
+                <span>Football Shop</span>
+            </div>
+            <!-- Hamburger menu button -->
+            <button class="menu-toggle" id="mobile-menu" aria-label="Ouvrir le menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul class="nav-links" id="nav-menu">
+                    <li><a href="#" class="active" id="link-accueil">Accueil</a></li>
+                    <li><a href="#" id="link-contact">Contacte</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- Accueil Section -->
+        <section id="accueil-section" class="page-section active-section fade-in">
+            <div class="product-showcase">
+                
+                <div class="product-gallery glass-panel">
+                    <div class="main-image-container">
+                        <img src="IMG/img5.jpeg" alt="CRB T-Shirt" id="main-product-image" class="zoom-effect">
+                    </div>
+                    <div class="thumbnail-selector">
+                        <button class="thumb-btn active" data-theme="crb" data-front-img="IMG/img5.jpeg" data-back-img="IMG/crb1962.jpeg">
+                            <span class="color-swatch crb-swatch"></span>
+                            <span>CRB (Rouge)</span>
+                        </button>
+                        <button class="thumb-btn" data-theme="mca" data-front-img="IMG/mca_shirt.png" data-back-img="IMG/mca1962.jpeg">
+                            <span class="color-swatch mca-swatch"></span>
+                            <span>MCA (Vert)</span>
+                        </button>
+                    </div>
+                    <div class="view-toggle-container">
+                        <button class="rotate-btn" id="rotate-view-btn" type="button">
+                            <i class="fas fa-rotate"></i>
+                            Voir le dos
+                        </button>
+                    </div>
+
+                    <div class="product-info-text">
+                        <h1 id="product-title">T-Shirt Premium CRB</h1>
+                        <p class="price">3500.00 DZD</p>
+                    </div>
+                </div>
+
+                <div class="order-form-container glass-panel">
+                    <h2>Finaliser la commande</h2>
+                    <form id="order-form">
+                        <div class="form-group">
+                            <label>Sélectionner la Variante</label>
+                            <div class="input-icon">
+                                <i class="fas fa-tshirt"></i>
+                                <select id="variant-select" disabled>
+                                    <option value="CRB">CRB (Rouge)</option>
+                                    <option value="MCA">MCA (Vert)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Taille *</label>
+                            <div class="input-icon">
+                                <i class="fas fa-tag"></i>
+                                <select id="size-select" required>
+                                    <option value="" disabled selected>Choisir une taille</option>
+                                    <option value="S">S - Petit</option>
+                                    <option value="M">M - Moyen</option>
+                                    <option value="L">L - Grand</option>
+                                    <option value="XL">XL - Très Grand</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Nom complet *</label>
+                            <div class="input-icon">
+                                <i class="fas fa-user"></i>
+                                <input type="text" placeholder="Entrez votre nom" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Téléphone *</label>
+                            <div class="input-icon">
+                                <i class="fas fa-phone"></i>
+                                <input type="tel" placeholder="Ex: 0555..." required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Wilaya *</label>
+                            <div class="input-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <select id="wilaya-select" required>
+                                    <option value="">Sélectionnez votre Wilaya</option>
+                                    <!-- Populated by JS -->
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Commune *</label>
+                            <div class="input-icon">
+                                <i class="fas fa-building"></i>
+                                <input type="text" placeholder="Entrez votre commune" required>
+                            </div>
+                        </div>
+
+                        <div class="order-summary">
+                            <div class="summary-line">
+                                <span><i class="fas fa-shopping-cart"></i> Sous-total</span>
+                                <span id="subtotal-price">3500.00 DZD</span>
+                            </div>
+                            <div class="summary-line">
+                                <span><i class="fas fa-truck"></i> Livraison</span>
+                                <span id="delivery-price">---</span>
+                            </div>
+                            <div class="summary-line total-line">
+                                <span><i class="fas fa-calculator"></i> Total</span>
+                                <span class="total-price" id="total-price">3500.00 DZD</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="submit-btn" onclick="event.preventDefault(); alert('Commande validée !');">
+                            <i class="fas fa-lock"></i> Confirmer la commande
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact-section" class="page-section hidden-section">
+            <div class="contact-container glass-panel fade-in">
+                <h2>Restons en Contact</h2>
+                <p>Suivez-nous sur les réseaux sociaux pour découvrir nos nouveautés.</p>
+                <div class="social-links">
+                    <a href="https://instagram.com" target="_blank" class="social-btn instagram">
+                        <i class="fab fa-instagram"></i>
+                        <span>Instagram</span>
+                    </a>
+                    <a href="https://wa.me/213555000000" target="_blank" class="social-btn whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                    <a href="https://facebook.com" target="_blank" class="social-btn facebook">
+                        <i class="fab fa-facebook-f"></i>
+                        <span>Facebook</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
